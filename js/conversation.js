@@ -398,9 +398,10 @@ export class ConversationHud {
       if (shouldCreateConversation) {
         if (!game.ConversationHud.conversationIsActive) {
           // Set button active status to false until a successful form has been completed
-          ui.controls.controls
-            .find((controls) => controls.name === "notes")
-            .tools.find((tools) => tools.name === "activateHud").active = false;
+
+          console.log("juan", ui);
+
+          ui.controls.controls["notes"].tools["activateHud"].active = false;
 
           // Create form
           new ConversationInputForm((data) => this.#handleConversationCreationData(data)).render(true);
@@ -601,7 +602,7 @@ export class ConversationHud {
   }
 
   updateActivateHudButton(status) {
-    ui.controls.controls.find((controls) => controls.name === "notes").tools.find((tools) => tools.name === "activateHud").active = status;
+    ui.controls.controls["notes"].tools["activateHud"].active = status;
     ui.controls.render();
   }
 

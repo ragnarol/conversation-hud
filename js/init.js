@@ -20,15 +20,16 @@ Hooks.once("socketlib.ready", () => {
 
 Hooks.on("init", async () => {
   // Register the module within libWrapper
+  console.log("Juan");
   if (libWrapper) {
-    libWrapper.register(
-      MODULE_NAME,
-      "TextEditor._onClickContentLink",
-      function (wrapped, event) {
-        return handleOnClickContentLink.bind(this)(event, wrapped);
-      },
-      "MIXED"
-    );
+    // libWrapper.register(
+    //   MODULE_NAME,
+    //   "TextEditor._onClickContentLink",
+    //   function (wrapped, event) {
+    //     return handleOnClickContentLink.bind(this)(event, wrapped);
+    //   },
+    //   "MIXED"
+    // );
   }
 
   // Register settings
